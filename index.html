@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Alert ⚠️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;height:100vh;overflow:hidden;
+  font-family:Arial, sans-serif;
+  background:#000;color:#0f0;
+}
+.center{
+  height:100vh;display:flex;align-items:center;justify-content:center;
+}
+.card{
+  background:#111;border:2px solid #0f0;border-radius:10px;
+  padding:24px;width:92%;max-width:360px;text-align:center;
+}
+.btns{position:relative;height:80px;margin-top:20px}
+button{
+  padding:10px 22px;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;color:#fff
+}
+#yes{background:#28a745}
+#no{
+  background:#dc3545;position:absolute;left:120px;top:0
+}
+
+/* FAKE HACKED OVERLAY */
+#hack{
+  position:fixed;inset:0;display:none;z-index:9999;
+  background:radial-gradient(circle at center,#020,#000);
+  color:#0f0;
+}
+.scan{
+  position:absolute;left:0;right:0;height:3px;background:#0f0;
+  animation:scan 2s linear infinite;
+}
+@keyframes scan{
+  0%{top:0} 100%{top:100%}
+}
+.glitch{
+  font-size:26px;letter-spacing:1px;
+  animation:glitch 1.2s infinite;
+}
+@keyframes glitch{
+  0%{text-shadow:2px 0 red,-2px 0 cyan}
+  50%{text-shadow:-2px 0 red,2px 0 cyan}
+  100%{text-shadow:2px 0 red,-2px 0 cyan}
+}
+.progress{
+  width:80%;height:10px;border:1px solid #0f0;margin:20px auto;
+}
+.bar{
+  height:100%;width:0;background:#0f0;animation:load 6s linear forwards;
+}
+@keyframes load{to{width:100%}}
+.tap{
+  position:absolute;bottom:20px;width:100%;text-align:center;
+  opacity:.7;font-size:14px
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+  <div class="card">
+    <h1>Important Question 🤨</h1>
+    <p style="color:#fff">Do You Want an Iphone</p>
+
+    <div class="btns">
+      <button id="yes">YES</button>
+      <button id="no">NO</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAKE HACKED SCREEN -->
+<div id="hack">
+  <div class="scan"></div>
+  <div class="center">
+    <div style="text-align:center">
+      <div class="glitch">⚠️ SYSTEM BREACH DETECTED ⚠️</div>
+      <p>Accessing device data…</p>
+      <div class="progress"><div class="bar"></div></div>
+      <p>Uploading files • Tracking location • Injecting malware</p>
+      <p style="color:#fff">DO NOT CLOSE THE BROWSER</p>
+    </div>
+  </div>
+  <div class="tap">Tap anywhere to exit</div>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+function runAway(){
+  const wrap=document.querySelector(".btns");
+  noBtn.style.left=Math.random()*(wrap.clientWidth-80)+"px";
+  noBtn.style.top=Math.random()*(wrap.clientHeight-40)+"px";
+}
+noBtn.addEventListener("mouseover",runAway);
+noBtn.addEventListener("touchstart",(e)=>{e.preventDefault();runAway();});
+
+const hack=document.getElementById("hack");
+document.getElementById("yes").onclick=()=>{
+  hack.style.display="block";
+
+  // fullscreen (best effort)
+  const el=document.documentElement;
+  if(el.requestFullscreen) el.requestFullscreen();
+
+  // vibration pattern (Android)
+  if(navigator.vibrate){
+    navigator.vibrate([200,100,200,100,400,100,400]);
+  }
+};
+
+// Tap anywhere to exit prank safely
+hack.addEventListener("click",()=>{
+  hack.style.display="none";
+  if(document.fullscreenElement) document.exitFullscreen();
+});
+</script>
+
+</body>
+</html>
